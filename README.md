@@ -53,6 +53,18 @@ I like projects where software meets the physical world — and where I can work
 - Embedded systems and IoT
 - Combining software, electronics, and mechanical design
 
+## Connect with me
+
+<div align="center">
+
+[![Telegram](https://img.shields.io/badge/Telegram-ivanrevich-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/ivanrevich)
+[![VK](https://img.shields.io/badge/VK-iamivanrevich-0077FF?style=for-the-badge&logo=vk&logoColor=white)](https://vk.com/iamivanrevich)
+
+[![Work Email](https://img.shields.io/badge/Email-iproivan%40vk.com-0077FF?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:iproivan@vk.com)
+[![Personal Email](https://img.shields.io/badge/Gmail-iamivanrevich%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:iamivanrevich@gmail.com)
+
+</div>
+
 ## GitHub stats
 
 <div align="center">
@@ -67,7 +79,11 @@ I like projects where software meets the physical world — and where I can work
 
 ## Contribution Activity
 
-![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=ivanrevich&theme=github-compact&hide_border=true)
+<div align="center">
+
+![Activity Graph](https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=ivanrevich&theme=github-compact&hide_border=true)
+
+</div>
 
 ---
 
