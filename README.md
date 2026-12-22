@@ -42,8 +42,8 @@ I like projects where software meets the physical world — and where I can work
 - 3D modeling and printing
 
 ## What I'm working on
-
-- Here will be my open source projects
+<!--START_SECTION:latest_repos-->
+<!--END_SECTION:latest_repos-->
 
 ## Current interests
 
@@ -65,9 +65,6 @@ I like projects where software meets the physical world — and where I can work
 
 </div>
 
-### 🛠️ Latest Projects
-<!--START_SECTION:latest_repos-->
-<!--END_SECTION:latest_repos-->
 
 ## GitHub stats
 
