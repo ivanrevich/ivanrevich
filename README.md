@@ -43,6 +43,10 @@ I like projects where software meets the physical world — and where I can work
 
 ## What I'm working on
 <!--START_SECTION:latest_repos-->
+* **[Ivanrevich-DL](https://github.com/ivanrevich/Ivanrevich-DL)** — No description (`Jupyter Notebook` · ⭐ 0)
+* **[kora-obsidian-plugin](https://github.com/ivanrevich/kora-obsidian-plugin)** — Kora Learning for Obsidian: step-by-step AI theory, quizzes and spaced repetition in a box under the last line of your note. Own API key or optional paid access. (`TypeScript` · ⭐ 0)
+* **[PhysicsSite](https://github.com/ivanrevich/PhysicsSite)** — No description (`Java` · ⭐ 0)
+* **[Physics](https://github.com/ivanrevich/Physics)** — No description (`Kotlin` · ⭐ 0)
 <!--END_SECTION:latest_repos-->
 
 ## Current interests
