@@ -21,21 +21,26 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 -c '
+          python3 - << 'EOF'
           import os, urllib.request, json, re
 
           user = "ivanrevich"
           api_host = "https://api." + "github.com"
           url = f"{api_host}/users/{user}/repos?sort=pushed&per_page=6"
-          req = urllib.request.Request(url, headers={"Authorization": f"Bearer {os.environ[\"GH_TOKEN\"]}"})
+          token = os.environ["GH_TOKEN"]
+          req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
           repos = json.loads(urllib.request.urlopen(req).read().decode())
 
           lines = []
           for r in repos:
               if r["name"].lower() != user and not r["fork"]:
                   desc = r["description"] or "No description"
-                  lang = f"`{r[\"language\"]}` · " if r["language"] else ""
-                  lines.append(f"* **[{r[\"name\"]}]({r[\"html_url\"]})** — {desc} ({lang}⭐ {r[\"stargazers_count\"]})")
+                  lang = r["language"]
+                  lang_str = f"`{lang}` · " if lang else ""
+                  name = r["name"]
+                  html_url = r["html_url"]
+                  stars = r["stargazers_count"]
+                  lines.append(f"* **[{name}]({html_url})** — {desc} ({lang_str}⭐ {stars})")
 
           block = "<!--START_SECTION:latest_repos-->\n" + "\n".join(lines[:4]) + "\n<!--END_SECTION:latest_repos-->"
           with open("README.md", "r", encoding="utf-8") as f:
@@ -43,7 +48,7 @@ jobs:
           content = re.sub(r"<!--START_SECTION:latest_repos-->.*?<!--END_SECTION:latest_repos-->", block, content, flags=re.S)
           with open("README.md", "w", encoding="utf-8") as f:
               f.write(content)
-          '
+          EOF
 
       - name: Commit and push if changed
         run: |
