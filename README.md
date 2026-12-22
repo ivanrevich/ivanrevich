@@ -65,6 +65,10 @@ I like projects where software meets the physical world — and where I can work
 
 </div>
 
+### 🛠️ Latest Projects
+<!--START_SECTION:latest_repos-->
+<!--END_SECTION:latest_repos-->
+
 ## GitHub stats
 
 <div align="center">
