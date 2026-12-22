@@ -1,0 +1,23 @@
+name: Update Latest Projects
+
+on:
+  schedule:
+    - cron: '0 */12 * * *' # Runs every 12 hours
+  workflow_dispatch: # Allows manual trigger from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update README with latest repos
+        uses: gautamkrishnar/blog-post-workflow@v1
+        with:
+          comment_tag_name: "latest_repos"
+          feed_list: "https://github.com"
+          max_post_count: 4
+          template: "* [$title]($url) - $date\n"
