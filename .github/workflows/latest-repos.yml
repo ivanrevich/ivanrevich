@@ -1,9 +1,12 @@
 name: Update Latest Projects
 
 on:
+  push:
+    paths:
+      - '.github/workflows/latest-repos.yml'
   schedule:
-    - cron: '0 */12 * * *' # Runs every 12 hours
-  workflow_dispatch: # Allows manual trigger from the Actions tab
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,10 +17,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Update README with latest repos
-        uses: gautamkrishnar/blog-post-workflow@v1
-        with:
-          comment_tag_name: "latest_repos"
-          feed_list: "https://github.com/ivanrevich"
-          max_post_count: 4
-          template: "* [$title]($url) - $date\n"
+      - name: Fetch latest repos and update README
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 -c '
+          import os, urllib.request, json, re
+
+          user = "ivanrevich"
+          api_host = "https://api." + "github.com"
+          url = f"{api_host}/users/{user}/repos?sort=pushed&per_page=6"
+          req = urllib.request.Request(url, headers={"Authorization": f"Bearer {os.environ[\"GH_TOKEN\"]}"})
+          repos = json.loads(urllib.request.urlopen(req).read().decode())
+
+          lines = []
+          for r in repos:
+              if r["name"].lower() != user and not r["fork"]:
+                  desc = r["description"] or "No description"
+                  lang = f"`{r[\"language\"]}` · " if r["language"] else ""
+                  lines.append(f"* **[{r[\"name\"]}]({r[\"html_url\"]})** — {desc} ({lang}⭐ {r[\"stargazers_count\"]})")
+
+          block = "<!--START_SECTION:latest_repos-->\n" + "\n".join(lines[:4]) + "\n<!--END_SECTION:latest_repos-->"
+          with open("README.md", "r", encoding="utf-8") as f:
+              content = f.read()
+          content = re.sub(r"<!--START_SECTION:latest_repos-->.*?<!--END_SECTION:latest_repos-->", block, content, flags=re.S)
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(content)
+          '
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update latest projects" && git push)
